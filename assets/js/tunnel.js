@@ -185,7 +185,7 @@ export function initTunnel() {
   scene.add(camera)
 
   /* ---- Tunnel geometry ---- */
-  const tunnelGeo = new THREE.SphereGeometry(4.2, 200, 600)
+  const tunnelGeo = new THREE.SphereGeometry(4.2, 190, 570)
   const uniforms = {
     uTime: { value: 0 },
     uAppear: { value: 0 },
@@ -338,7 +338,6 @@ export function initTunnel() {
 
   /* ---- Render loop ---- */
   let running = true
-
   function render() {
     if (!running) return
     requestAnimationFrame(render)
