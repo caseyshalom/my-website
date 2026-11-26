@@ -4,6 +4,9 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     // Global features
+    initSmoothScroll();
+    initTimelineScroll();
+    initFooterBigText();
     initNavbar();
     initMobileMenu();
     initScrollReveal();
@@ -44,23 +47,168 @@ function updateActiveNavLink() {
 }
 
 /* ========================================
+   Smooth Scroll (Lenis + GSAP Sync)
+   ======================================== */
+function initSmoothScroll() {
+    if (typeof Lenis === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const lenis = new Lenis({
+        duration: 1.25,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        wheelMultiplier: 0.95,
+        touchMultiplier: 1.5,
+        infinite: false
+    });
+
+    window.lenis = lenis;
+
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+    } else {
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+            const href = anchor.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = document.querySelector(href);
+            if (!target) return;
+            e.preventDefault();
+            lenis.scrollTo(target, { offset: -80 });
+        });
+    });
+}
+
+/* ========================================
+   Experience Timeline Scroll Progress
+   ======================================== */
+function initTimelineScroll() {
+    const timeline = document.querySelector('.timeline');
+    if (!timeline) return;
+
+    const markers = timeline.querySelectorAll('.timeline__marker');
+    let ticking = false;
+
+    function updateTimeline() {
+        ticking = false;
+        const rect = timeline.getBoundingClientRect();
+        if (rect.height <= 0) return;
+
+        const triggerY = window.innerHeight * 0.58;
+        const progress = Math.min(1, Math.max(0, (triggerY - rect.top) / rect.height));
+        timeline.style.setProperty('--timeline-progress', progress.toFixed(4));
+
+        markers.forEach((marker) => {
+            const mRect = marker.getBoundingClientRect();
+            const markerCenter = mRect.top + mRect.height / 2;
+            marker.classList.toggle('is-active', markerCenter <= triggerY);
+        });
+    }
+
+    function onScroll() {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateTimeline);
+        }
+    }
+
+    updateTimeline();
+    if (window.lenis) {
+        window.lenis.on('scroll', onScroll);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+}
+
+/* ========================================
+   Footer Big Marquee Text with Hover Glow
+   ======================================== */
+function initFooterBigText() {
+    const containers = document.querySelectorAll('.footer__bigtext-content');
+    if (!containers.length) return;
+
+    const text = 'CASEY SHALOM';
+    const separator = '  •  ';
+    const fullText = text + separator + text + separator + text + separator;
+
+    containers.forEach(container => {
+        fullText.split('').forEach(char => {
+            const span = document.createElement('span');
+            span.className = 'footer__bigtext-char';
+            if (char === ' ') {
+                span.classList.add('is-space');
+                span.innerHTML = '&nbsp;';
+            } else {
+                span.textContent = char;
+            }
+            container.appendChild(span);
+        });
+    });
+
+    const allChars = document.querySelectorAll('.footer__bigtext-char');
+
+    document.querySelectorAll('.footer__bigtext').forEach(bigtext => {
+        bigtext.addEventListener('mousemove', (e) => {
+            const chars = bigtext.querySelectorAll('.footer__bigtext-char');
+            chars.forEach(ch => {
+                const rect = ch.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                const dx = e.clientX - cx;
+                const dy = e.clientY - cy;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+
+                if (dist < 60) {
+                    ch.classList.remove('glow-near');
+                } else if (dist < 160) {
+                    ch.classList.add('glow-near');
+                } else {
+                    ch.classList.remove('glow-near');
+                }
+            });
+        });
+
+        bigtext.addEventListener('mouseleave', () => {
+            bigtext.querySelectorAll('.footer__bigtext-char').forEach(ch => {
+                ch.classList.remove('glow-near');
+            });
+        });
+    });
+}
+
+/* ========================================
    Navbar scroll behavior
    ======================================== */
 function initNavbar() {
     const navbar = document.getElementById('navbar');
-    let lastScroll = 0;
+    if (!navbar) return;
 
-    window.addEventListener('scroll', () => {
+    function updateNavbar() {
         const currentScroll = window.scrollY;
-
-        if (currentScroll > 50) {
+        if (currentScroll > 20) {
             navbar.classList.add('scrolled');
         } else {
             navbar.classList.remove('scrolled');
         }
+    }
 
-        lastScroll = currentScroll;
-    }, { passive: true });
+    updateNavbar();
+    if (window.lenis) {
+        window.lenis.on('scroll', updateNavbar);
+    }
+    window.addEventListener('scroll', updateNavbar, { passive: true });
 }
 
 /* ========================================
@@ -74,7 +222,11 @@ function initMobileMenu() {
     toggle.addEventListener('click', () => {
         toggle.classList.toggle('active');
         menu.classList.toggle('active');
-        document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+        const isOpen = menu.classList.contains('active');
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+        if (window.lenis) {
+            isOpen ? window.lenis.stop() : window.lenis.start();
+        }
     });
 
     links.forEach(link => {
@@ -82,6 +234,7 @@ function initMobileMenu() {
             toggle.classList.remove('active');
             menu.classList.remove('active');
             document.body.style.overflow = '';
+            if (window.lenis) window.lenis.start();
         });
     });
 }

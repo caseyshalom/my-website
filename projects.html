@@ -19,12 +19,6 @@
     <div class="cursor" id="cursor"></div>
     <div class="cursor-follower" id="cursor-follower"></div>
 
-    <!-- Video Background -->
-    <video autoplay loop muted playsinline
-        style="position: fixed; z-index: -1; top: 0; left: 0; width: 100vw; height: 100vh; object-fit: cover; opacity: 0.5; pointer-events: none;"
-        src="assets/water-bg.mp4">
-    </video>
-
     <!-- Dark overlay -->
     <div style="position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 60% 40%,rgba(40,20,100,0.5) 0%,rgba(5,8,20,0.82) 70%);pointer-events:none;"></div>
 
@@ -100,12 +94,19 @@
                 </div>
             </div>
             <div class="footer__bottom">
+                <div class="footer__bigtext" aria-hidden="true">
+                    <div class="footer__bigtext-track">
+                        <div class="footer__bigtext-content"></div>
+                        <div class="footer__bigtext-content"></div>
+                    </div>
+                </div>
                 <p class="footer__copyright">Copyright © 2026 Casey Shalom | All Rights Reserved</p>
             </div>
         </div>
     </footer>
 
-    <script src="assets/js/index.js?v=1.6"></script>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="assets/js/index.js?v=1.7"></script>
 </body>
 
 </html>

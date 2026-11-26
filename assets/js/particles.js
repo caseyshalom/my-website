@@ -209,7 +209,7 @@
     };
 
     function ease(t) {
-        return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+        return 1 - Math.pow(1 - t, 3);
     }
 
     canvas.addEventListener('mousemove', (e) => {
@@ -228,7 +228,7 @@
         frame++;
 
         if (morphProgress < 1) {
-            morphProgress = Math.min(1, morphProgress + 0.014);
+            morphProgress = Math.min(1, morphProgress + 0.048);
             const e = ease(morphProgress);
             particles.forEach((p) => {
                 p.x = p.sx + (p.tx - p.sx) * e;
@@ -333,30 +333,31 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window.setProjectShape) window.setProjectShape(clamped);
     }
 
-    gsap.set(canvas, { opacity: 0, scale: 0.82, x: isMobile ? -10 : -48, y: sphereLift });
-    gsap.set(intro, { opacity: 0, y: 0 });
+    gsap.set(canvas, { opacity: 0.45, scale: 0.92, x: isMobile ? -6 : -24, y: sphereLift });
+    gsap.set(intro, { opacity: 0.45, y: 12 });
 
     cards.forEach((card, i) => {
         gsap.set(card, {
-            opacity: i === 1 ? 0.35 : 0,
-            x: i === 1 ? peekX : peekX + 80,
+            opacity: i === 0 ? 1 : (i === 1 ? 0.45 : 0),
+            x: i === 0 ? 0 : (i === 1 ? peekX : peekX + 60),
             y: cardLift,
             yPercent: -50,
-            scale: i === 1 ? 0.95 : 0.88,
-            rotateY: i === 1 && !isMobile ? -7 : 0,
+            scale: i === 0 ? 1 : (i === 1 ? 0.96 : 0.9),
+            rotateY: i === 1 && !isMobile ? -6 : 0,
             zIndex: N - i
         });
-        gsap.set(card.querySelector('.pcard__title'), { y: '110%' });
-        gsap.set(card.querySelector('.pcard__desc'), { opacity: 0, y: 28 });
-        gsap.set(card.querySelector('.pcard__footer'), { opacity: 0, y: 18 });
+        gsap.set(card.querySelector('.pcard__title'), { y: i === 0 ? '0%' : '60%' });
+        gsap.set(card.querySelector('.pcard__desc'), { opacity: i === 0 ? 1 : 0, y: i === 0 ? 0 : 18 });
+        gsap.set(card.querySelector('.pcard__footer'), { opacity: i === 0 ? 1 : 0, y: i === 0 ? 0 : 12 });
     });
 
+    const step = 0.72;
     const tl = gsap.timeline({
         scrollTrigger: {
             trigger: showcase,
             start: 'top top',
-            end: `+=${N * 105}%`,
-            scrub: 0.85,
+            end: `+=${N * 62}%`,
+            scrub: 0.35,
             pin: true,
             pinSpacing: true,
             anticipatePin: 1,
@@ -368,58 +369,58 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    tl.to(intro, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 0)
-      .to(canvas, { opacity: 1, scale: 1, x: 0, y: sphereLift, duration: 0.55, ease: 'power2.out' }, 0);
+    tl.to(intro, { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out' }, 0)
+      .to(canvas, { opacity: 1, scale: 1, x: 0, y: sphereLift, duration: 0.25, ease: 'power2.out' }, 0);
 
     cards.forEach((card, i) => {
         const title = card.querySelector('.pcard__title');
         const desc = card.querySelector('.pcard__desc');
         const footer = card.querySelector('.pcard__footer');
         const next = cards[i + 1];
-        const start = i * 1.05;
-        const settle = start + 0.1;
-        const exit = start + 0.78;
+        const start = i * step;
+        const exit = start + 0.36;
 
-        tl.to(card, {
-            opacity: 1,
-            x: 0,
-            y: cardLift,
-            yPercent: -50,
-            scale: 1,
-            rotateY: 0,
-            duration: 0.52,
-            ease: 'power3.out'
-        }, start)
-          .to(title, { y: '0%', duration: 0.46, ease: 'power3.out' }, start + 0.08)
-          .to(desc, { opacity: 1, y: 0, duration: 0.38, ease: 'power2.out' }, start + 0.18)
-          .to(footer, { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out' }, start + 0.26)
-          .to({}, { duration: 0.25 }, settle);
+        if (i > 0) {
+            tl.to(card, {
+                opacity: 1,
+                x: 0,
+                y: cardLift,
+                yPercent: -50,
+                scale: 1,
+                rotateY: 0,
+                duration: 0.42,
+                ease: 'power2.out'
+            }, start)
+              .to(title, { y: '0%', duration: 0.34, ease: 'power2.out' }, start + 0.04)
+              .to(desc, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }, start + 0.06)
+              .to(footer, { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out' }, start + 0.08);
+        }
 
         if (next) {
             gsap.set(next, { zIndex: N + i + 1 });
             tl.to(next, {
-                opacity: 0.52,
+                opacity: 0.55,
                 x: peekX,
                 y: cardLift,
                 yPercent: -50,
                 scale: 0.97,
-                rotateY: isMobile ? 0 : -7,
-                duration: 0.45,
+                rotateY: isMobile ? 0 : -6,
+                duration: 0.32,
                 ease: 'power2.out'
-            }, start + 0.18)
-              .to(title, { y: '-110%', duration: 0.35, ease: 'power3.in' }, exit)
-              .to(desc, { opacity: 0, y: -24, duration: 0.28, ease: 'power2.in' }, exit + 0.02)
-              .to(footer, { opacity: 0, y: -16, duration: 0.24, ease: 'power2.in' }, exit + 0.04)
+            }, start + 0.06)
+              .to(title, { y: '-80%', duration: 0.3, ease: 'power2.inOut' }, exit)
+              .to(desc, { opacity: 0, y: -16, duration: 0.26, ease: 'power2.inOut' }, exit)
+              .to(footer, { opacity: 0, y: -12, duration: 0.24, ease: 'power2.inOut' }, exit)
               .to(card, {
                   opacity: 0,
                   x: exitX,
                   y: exitY,
                   yPercent: -50,
-                  scale: 0.92,
-                  rotateY: isMobile ? 0 : 8,
-                  duration: 0.4,
-                  ease: 'power3.in'
-              }, exit + 0.05)
+                  scale: 0.93,
+                  rotateY: isMobile ? 0 : 7,
+                  duration: 0.38,
+                  ease: 'power2.inOut'
+              }, exit)
               .to(next, {
                   opacity: 1,
                   x: 0,
@@ -427,15 +428,14 @@ document.addEventListener('DOMContentLoaded', () => {
                   yPercent: -50,
                   scale: 1,
                   rotateY: 0,
-                  duration: 0.52,
-                  ease: 'power3.out'
-              }, exit + 0.08);
+                  duration: 0.42,
+                  ease: 'power2.out'
+              }, exit + 0.04);
         }
 
         if (i === N - 1) {
-            tl.to({}, { duration: 0.45 }, exit)
-              .to(canvas, { opacity: 0.38, scale: 0.94, y: sphereLift, duration: 0.42, ease: 'power2.inOut' }, exit + 0.45)
-              .to(intro, { opacity: 0.28, y: -18, duration: 0.34, ease: 'power2.inOut' }, exit + 0.45);
+            tl.to(canvas, { opacity: 0.55, scale: 0.96, y: sphereLift, duration: 0.28, ease: 'power2.inOut' }, exit + 0.12)
+              .to(intro, { opacity: 0.45, y: -12, duration: 0.25, ease: 'power2.inOut' }, exit + 0.12);
         }
     });
 
