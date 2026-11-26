@@ -195,12 +195,16 @@ function initNavbar() {
     const navbar = document.getElementById('navbar');
     if (!navbar) return;
 
+    const tunnelHost = document.getElementById('tunnel-scroll-host');
+
     function updateNavbar() {
         const currentScroll = window.scrollY;
-        if (currentScroll > 20) {
-            navbar.classList.add('scrolled');
+        if (tunnelHost) {
+            const heroStart = Math.max(0, tunnelHost.offsetHeight - window.innerHeight * 0.4);
+            const inHeroTop = currentScroll >= heroStart && currentScroll <= heroStart + window.innerHeight * 0.35;
+            navbar.classList.toggle('scrolled', !inHeroTop);
         } else {
-            navbar.classList.remove('scrolled');
+            navbar.classList.toggle('scrolled', currentScroll > 20);
         }
     }
 
@@ -471,14 +475,17 @@ async function initGitHubProjects(username, limit = 100) {
 
         const finalRepos = displayRepos.slice(0, limit);
 
-        // Clear existing static projects
+        // Clear existing static projects & dispose any previous WebGPU cards
+        if (window.disposeAllHolographicCards) {
+            window.disposeAllHolographicCards();
+        }
         projectsGrid.innerHTML = '';
 
         finalRepos.forEach((repo, index) => {
             const card = document.createElement('a');
             card.href = repo.html_url;
             card.target = '_blank';
-            card.className = 'project-card reveal';
+            card.className = 'project-card project-card--holo reveal';
 
             // Determine icon and color based on name/description/language
             let iconClass = 'fas fa-code';
@@ -527,6 +534,7 @@ async function initGitHubProjects(username, limit = 100) {
             }).toUpperCase();
 
             card.innerHTML = `
+                <canvas class="holo-card__canvas" aria-hidden="true"></canvas>
                 <div class="project-card__header">
                     <div class="project-card__icon-box">
                         <i class="${iconClass}"></i>
@@ -575,8 +583,10 @@ async function initGitHubProjects(username, limit = 100) {
         );
         newElements.forEach(el => revealObserver.observe(el));
 
-        // Re-run tilt for new cards
-        initTiltForCards(newElements);
+        // Mount WebGPU holographic card renderers (shader handles tilt & foil reveal)
+        if (window.mountHolographicCards) {
+            window.mountHolographicCards(projectsGrid);
+        }
 
     } catch (error) {
         console.error('Error loading GitHub projects:', error);

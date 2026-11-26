@@ -6,363 +6,320 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Casey Shalom</title>
     <meta name="description" content="Network, Cloud & AI Enthusiast — Building digital solutions that matter.">
-    <link rel="stylesheet" href="assets/css/style.css?v=3.0">
+    <link rel="stylesheet" href="assets/css/style.css?v=4.2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700;1,800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Playfair+Display:ital,wght@1,700;1,800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <!-- GSAP + ScrollTrigger -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Three.js importmap -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.143.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.143.0/examples/jsm/"
+        }
+    }
+    </script>
 </head>
 
 <body>
-    <!-- Custom Cursor -->
-    <div class="cursor" id="cursor"></div>
-    <div class="cursor-follower" id="cursor-follower"></div>
+    <!-- Tunnel Intro -->
+    <canvas id="tunnel-canvas"></canvas>
+    <div id="tunnel-scroll-host"></div>
+    <div id="tunnel-overlay"></div>
+    <div id="tunnel-welcome" aria-hidden="true"><span>WELCOME</span></div>
+    <div id="scroll-hint">scroll ↓</div>
 
-    <!-- Dark overlay -->
-    <div
-        style="position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 60% 40%,rgba(40,20,100,0.5) 0%,rgba(5,8,20,0.82) 70%);pointer-events:none;">
-    </div>
+    <!-- Website Content (fades in after tunnel) -->
+    <div id="website-content">
+        <!-- Custom Cursor -->
+        <div class="cursor" id="cursor"></div>
+        <div class="cursor-follower" id="cursor-follower"></div>
 
-    <!-- NAVBAR -->
-    <nav id="navbar" class="navbar">
-        <div class="navbar__inner">
-            <ul class="navbar__links" id="nav-links">
-                <li><a href="index.html" class="nav-link active">About</a></li>
-                <li><a href="experience.html" class="nav-link">Experience</a></li>
-                <li><a href="projects.html" class="nav-link">Projects</a></li>
-                <li><a href="certifications.html" class="nav-link">Certifications</a></li>
+        <!-- Dark overlay -->
+        <div
+            style="position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 60% 40%,rgba(40,20,100,0.5) 0%,rgba(5,8,20,0.82) 70%);pointer-events:none;">
+        </div>
+
+        <!-- NAVBAR -->
+        <nav id="navbar" class="navbar">
+            <div class="navbar__inner">
+                <ul class="navbar__links" id="nav-links">
+                    <li><a href="index.html" class="nav-link active">About</a></li>
+                    <li><a href="experience.html" class="nav-link">Experience</a></li>
+                    <li><a href="projects.html" class="nav-link">Projects</a></li>
+                    <li><a href="certifications.html" class="nav-link">Certifications</a></li>
+                </ul>
+                <button class="navbar__toggle" id="nav-toggle" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobile-menu">
+            <ul class="mobile-menu__links">
+                <li><a href="index.html" class="mobile-link active">About</a></li>
+                <li><a href="experience.html" class="mobile-link">Experience</a></li>
+                <li><a href="projects.html" class="mobile-link">Projects</a></li>
+                <li><a href="certifications.html" class="mobile-link">Certifications</a></li>
             </ul>
-            <button class="navbar__toggle" id="nav-toggle" aria-label="Toggle navigation">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobile-menu">
-        <ul class="mobile-menu__links">
-            <li><a href="index.html" class="mobile-link active">About</a></li>
-            <li><a href="experience.html" class="mobile-link">Experience</a></li>
-            <li><a href="projects.html" class="mobile-link">Projects</a></li>
-            <li><a href="certifications.html" class="mobile-link">Certifications</a></li>
-        </ul>
-    </div>
-
-    <main>
-        <!-- HERO -->
-        <section class="hero">
-            <div class="hero__container">
-                <div class="hero__content">
-                    <div class="hero__badge">
-                        <span class="hero__badge-dot"></span>
-                        <span>Online</span>
-                    </div>
-                    <h1 class="hero__title">
-                        Hi, I'm <span class="gradient-text">Casey Shalom</span>
-                    </h1>
-                    <p class="hero__subtitle">
-                        A Network, Cloud, and AI Enthusiast passionate about building and managing technology solutions
-                        across networking, cloud computing, and artificial intelligence.
-                    </p>
-                    <div class="hero__actions">
-                        <a href="projects.html" class="btn btn--primary">
-                            <i class="fas fa-rocket"></i> View Projects
-                        </a>
-                        <a href="https://www.linkedin.com/in/casey-shalom" target="_blank" class="btn btn--ghost">
-                            <i class="fab fa-linkedin"></i> Contact Me
-                        </a>
-                    </div>
-                </div>
-                <div class="hero__terminal">
-                    <div class="terminal glass3d">
-                        <div class="terminal__header">
-                            <div class="terminal__dots">
-                                <span class="terminal__dot terminal__dot--red"></span>
-                                <span class="terminal__dot terminal__dot--yellow"></span>
-                                <span class="terminal__dot terminal__dot--green"></span>
-                            </div>
-                            <span class="terminal__title">terminal</span>
-                        </div>
-                        <div class="terminal__body">
-                            <div class="terminal__line">
-                                <span class="terminal__prompt">$</span>
-                                <span class="terminal__command" id="typed-text"></span>
-                                <span class="terminal__cursor">▎</span>
-                            </div>
-                            <div class="terminal__output" id="terminal-output"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SKILLS -->
-        <section id="skills" class="section">
-            <div class="section__container">
-                <div class="section__header">
-                    <span class="section__tag">_ SKILLS</span>
-                    <h2 class="section__title">Technical Excellence</h2>
-                </div>
-            </div>
-            <div class="marquee" id="skills-marquee">
-                <div class="marquee__track marquee__track--left">
-                    <div class="marquee__content">
-                        <div class="marquee-item"><img class="marquee-img"
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg"
-                                alt="Google Cloud"><span>Google Cloud</span></div>
-                        <div class="marquee-item"><i class="fab fa-aws" style="color:#FF9900"></i><span>AWS</span></div>
-                        <div class="marquee-item"><img class="marquee-img"
-                                src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker"><span>Docker</span></div>
-                        <div class="marquee-item"><img class="marquee-img"
-                                src="https://cdn.simpleicons.org/terraform/7B42BC"
-                                alt="Terraform"><span>Terraform</span></div>
-                        <div class="marquee-item"><img class="marquee-img" src="https://cdn.simpleicons.org/git/F05032"
-                                alt="Git"><span>Git</span></div>
-                        <div class="marquee-item"><img class="marquee-img"
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
-                                alt="Python"><span>Python</span></div>
-                        <div class="marquee-item"><img class="marquee-img"
-                                src="https://cdn.simpleicons.org/supabase/3ECF8E" alt="Supabase"><span>Supabase</span>
-                        </div>
-                        <div class="marquee-item"><img class="marquee-img"
-                                src="https://cdn.simpleicons.org/huawei/CF0A2C" alt="Huawei"><span>Huawei</span></div>
-                        <div class="marquee-item"><img class="marquee-img"
-                                src="https://cdn.simpleicons.org/cisco/049FD9" alt="Cisco"><span>Cisco</span></div>
-                        <div class="marquee-item"><img class="marquee-img"
-                                src="https://cdn.simpleicons.org/mikrotik/293239" alt="MikroTik"><span>MikroTik</span>
-                        </div>
-                    </div>
-                    <div class="marquee__content" aria-hidden="true">
-                        <div class="marquee-item"><img class="marquee-img"
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg"
-                                alt="Google Cloud"><span>Google Cloud</span></div>
-                        <div class="marquee-item"><i class="fab fa-aws" style="color:#FF9900"></i><span>AWS</span></div>
-                        <div class="marquee-item"><img class="marquee-img"
-                                src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker"><span>Docker</span></div>
-                        <div class="marquee-item"><img class="marquee-img"
-                                src="https://cdn.simpleicons.org/terraform/7B42BC"
-                                alt="Terraform"><span>Terraform</span></div>
-                        <div class="marquee-item"><img class="marquee-img" src="https://cdn.simpleicons.org/git/F05032"
-                                alt="Git"><span>Git</span></div>
-                        <div class="marquee-item"><img class="marquee-img"
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
-                                alt="Python"><span>Python</span></div>
-                        <div class="marquee-item"><img class="marquee-img"
-                                src="https://cdn.simpleicons.org/supabase/3ECF8E" alt="Supabase"><span>Supabase</span>
-                        </div>
-                        <div class="marquee-item"><img class="marquee-img"
-                                src="https://cdn.simpleicons.org/huawei/CF0A2C" alt="Huawei"><span>Huawei</span></div>
-                        <div class="marquee-item"><img class="marquee-img"
-                                src="https://cdn.simpleicons.org/cisco/049FD9" alt="Cisco"><span>Cisco</span></div>
-                        <div class="marquee-item"><img class="marquee-img"
-                                src="https://cdn.simpleicons.org/mikrotik/293239" alt="MikroTik"><span>MikroTik</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PROJECTS STICKY SCROLL -->
-        <div class="projects-showcase" id="projects-showcase">
-            <!-- Sticky container -->
-            <div class="projects-showcase__sticky">
-                <div class="projects-showcase__intro">
-                    <span class="section__tag">_ FEATURED WORK</span>
-                    <h2>Project Showcase</h2>
-                    <p>Here are some of my projects.</p>
-                </div>
-
-                <!-- Left: particle sphere -->
-                <div class="projects-showcase__sphere">
-                    <canvas id="project-canvas" class="project-canvas"></canvas>
-                </div>
-
-                <!-- Right: stacked cards -->
-                <div class="projects-showcase__cards">
-
-                    <!-- Card 1: EverGreen-AI -->
-                    <div class="pcard" id="pcard-0" data-shape="0">
-                        <div class="pcard__inner">
-                            <div class="pcard__meta">
-                                <span class="pcard__num">01</span>
-                                <a href="https://github.com/caseyshalom/EverGreen-AI" target="_blank"
-                                    class="pcard__link">
-                                    <i class="fas fa-arrow-up-right-from-square"></i>
-                                </a>
-                            </div>
-                            <div class="pcard__title-wrap">
-                                <h3 class="pcard__title">EverGreen-AI</h3>
-                            </div>
-                            <p class="pcard__desc">AI Agent untuk Pemantauan Lingkungan dan Sosial — sistem cerdas
-                                berbasis Python yang memantau kondisi lingkungan secara real-time menggunakan kecerdasan
-                                buatan.</p>
-                            <div class="pcard__footer">
-                                <div class="pcard__tags">
-                                    <span>JavaScript</span>
-                                    <span>AI Agent</span>
-                                    <span>Environment</span>
-                                </div>
-                                <div class="pcard__stats">
-                                    <span><i class="far fa-star"></i> 0</span>
-                                    <span><i class="fas fa-code-branch"></i> 0</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 2: demo -->
-                    <div class="pcard" id="pcard-1" data-shape="1">
-                        <div class="pcard__inner">
-                            <div class="pcard__meta">
-                                <span class="pcard__num">02</span>
-                                <a href="https://github.com/caseyshalom/demo" target="_blank" class="pcard__link">
-                                    <i class="fas fa-arrow-up-right-from-square"></i>
-                                </a>
-                            </div>
-                            <div class="pcard__title-wrap">
-                                <h3 class="pcard__title">Demo</h3>
-                            </div>
-                            <p class="pcard__desc">Belajar Java — repository demonstrasi dan eksplorasi konsep-konsep
-                                pemrograman Java mulai dari dasar hingga implementasi lanjutan.</p>
-                            <div class="pcard__footer">
-                                <div class="pcard__tags">
-                                    <span>Java</span>
-                                    <span>Learning</span>
-                                    <span>OOP</span>
-                                </div>
-                                <div class="pcard__stats">
-                                    <span><i class="far fa-star"></i> 0</span>
-                                    <span><i class="fas fa-code-branch"></i> 0</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 3: awastipu-root -->
-                    <div class="pcard" id="pcard-2" data-shape="2">
-                        <div class="pcard__inner">
-                            <div class="pcard__meta">
-                                <span class="pcard__num">03</span>
-                                <a href="https://github.com/caseyshalom/awastipu-root" target="_blank"
-                                    class="pcard__link">
-                                    <i class="fas fa-arrow-up-right-from-square"></i>
-                                </a>
-                            </div>
-                            <div class="pcard__title-wrap">
-                                <h3 class="pcard__title">AwasTipu</h3>
-                            </div>
-                            <p class="pcard__desc">Platform deteksi dan pencegahan penipuan digital — sistem berbasis AI
-                                untuk mengidentifikasi dan memperingatkan pengguna dari ancaman penipuan online.</p>
-                            <div class="pcard__footer">
-                                <div class="pcard__tags">
-                                    <span>Python</span>
-                                    <span>Security</span>
-                                    <span>AI</span>
-                                </div>
-                                <div class="pcard__stats">
-                                    <span><i class="far fa-star"></i> 0</span>
-                                    <span><i class="fas fa-code-branch"></i> 0</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
         </div>
 
-        <!-- THE ACADEMY -->
-        <section id="academy" class="section section--academy">
-            <div class="section__container">
-                <div class="academy__header reveal">
-                    <h2 class="academy__title">The Academy</h2>
-                    <span class="academy__subtitle">/ACADEMIC_CREDENTIALS</span>
-                </div>
-                <div class="academy__card reveal">
-                    <div class="academy__card-left">
-                        <div class="academy__logo-box">
-                            <img src="assets/img/university-logo.png" alt="Universitas Nusa Mandiri Logo"
-                                class="academy__logo-img">
+        <main>
+            <!-- HERO -->
+            <section class="hero">
+                <div class="hero__container">
+                    <div class="hero__content">
+                        <div class="hero__badge">
+                            <span class="hero__badge-dot"></span>
+                            <span>Online</span>
                         </div>
-                        <div class="academy__info">
-                            <h3 class="academy__name">Universitas Nusa Mandiri</h3>
-                            <div class="academy__major-badge">UNDERGRADUATE IN INFORMATICS (S1)</div>
-                            <div class="academy__status">
-                                <span class="status-dot"></span> Calculating...
+                        <h1 class="hero__title">
+                            Hi, I'm <span class="gradient-text">Casey Shalom</span>
+                        </h1>
+                        <p class="hero__subtitle">
+                            A Network, Cloud, and AI Enthusiast passionate about building and managing technology
+                            solutions
+                            across networking, cloud computing, and artificial intelligence.
+                        </p>
+                        <div class="hero__actions">
+                            <a href="projects.html" class="btn btn--primary">
+                                <i class="fas fa-rocket"></i> View Projects
+                            </a>
+                            <a href="https://www.linkedin.com/in/casey-shalom" target="_blank" class="btn btn--ghost">
+                                <i class="fab fa-linkedin"></i> Contact Me
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hero__terminal">
+                        <div class="terminal glass3d">
+                            <div class="terminal__header">
+                                <div class="terminal__dots">
+                                    <span class="terminal__dot terminal__dot--red"></span>
+                                    <span class="terminal__dot terminal__dot--yellow"></span>
+                                    <span class="terminal__dot terminal__dot--green"></span>
+                                </div>
+                                <span class="terminal__title">terminal</span>
+                            </div>
+                            <div class="terminal__body">
+                                <div class="terminal__line">
+                                    <span class="terminal__prompt">$</span>
+                                    <span class="terminal__command" id="typed-text"></span>
+                                    <span class="terminal__cursor">▎</span>
+                                </div>
+                                <div class="terminal__output" id="terminal-output"></div>
                             </div>
                         </div>
                     </div>
-                    <div class="academy__card-right">
-                        <div class="academy__metrics-label">PERFORMANCE METRICS</div>
-                        <div class="academy__metrics-value">Calculating...</div>
-                        <div class="academy__metrics-status">In Progress (Undergraduate)</div>
-                    </div>
                 </div>
-                <a href="https://www.instagram.com/dcn.nusamandiri?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
-                    target="_blank" class="community-card reveal">
-                    <div class="community-card__header">
-                        <div class="community-card__icon-box">
-                            <i class="fa-solid fa-user-plus"></i>
-                        </div>
-                        <div class="community-card__badge">COMMUNITY</div>
-                    </div>
-                    <h3 class="community-card__title">Dicoding Community Network Nusa Mandiri</h3>
-                    <div class="community-card__subtitle">Dicoding Community Network</div>
-                    <p class="community-card__desc">Proud member of the Dicoding Community Network at Nusa Mandiri,
-                        fostering collaboration and growth among local developers.</p>
-                </a>
-            </div>
-        </section>
-    </main>
+            </section>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="footer__container">
-            <div class="footer__top">
-                <div class="footer__col footer__brand">
-                    <h2 class="footer__logo">Casey Shalom</h2>
-                    <p class="footer__tagline">A Network, Cloud, and AI Enthusiast passionate about building and
-                        managing technology solutions across networking, cloud computing, and artificial intelligence.
-                    </p>
-                </div>
-                <div class="footer__col footer__nav">
-                    <h3 class="footer__title">Navigation</h3>
-                    <ul class="footer__links">
-                        <li><a href="index.html">About</a></li>
-                        <li><a href="experience.html">Experience</a></li>
-                        <li><a href="projects.html">Projects</a></li>
-                        <li><a href="certifications.html">Certifications</a></li>
-                    </ul>
-                </div>
-                <div class="footer__col footer__social">
-                    <h3 class="footer__title">Connect</h3>
-                    <div class="footer__icons">
-                        <a href="https://www.linkedin.com/in/casey-shalom" target="_blank"><i
-                                class="fab fa-linkedin-in"></i></a>
-                        <a href="https://github.com/caseyshalom" target="_blank"><i class="fab fa-github"></i></a>
+            <!-- SKILLS -->
+            <section id="skills" class="section">
+                <div class="section__container">
+                    <div class="section__header">
+                        <span class="section__tag">_ SKILLS</span>
+                        <h2 class="section__title">Technical Excellence</h2>
                     </div>
                 </div>
-            </div>
-            <div class="footer__bottom">
-                <div class="footer__bigtext" aria-hidden="true">
-                    <div class="footer__bigtext-track">
-                        <div class="footer__bigtext-content"></div>
-                        <div class="footer__bigtext-content"></div>
+                <div class="marquee" id="skills-marquee">
+                    <div class="marquee__track marquee__track--left">
+                        <div class="marquee__content">
+                            <div class="marquee-item"><img class="marquee-img"
+                                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg"
+                                    alt="Google Cloud"><span>Google Cloud</span></div>
+                            <div class="marquee-item"><i class="fab fa-aws" style="color:#FF9900"></i><span>AWS</span>
+                            </div>
+                            <div class="marquee-item"><img class="marquee-img"
+                                    src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker"><span>Docker</span>
+                            </div>
+                            <div class="marquee-item"><img class="marquee-img"
+                                    src="https://cdn.simpleicons.org/terraform/7B42BC"
+                                    alt="Terraform"><span>Terraform</span></div>
+                            <div class="marquee-item"><img class="marquee-img"
+                                    src="https://cdn.simpleicons.org/git/F05032" alt="Git"><span>Git</span></div>
+                            <div class="marquee-item"><img class="marquee-img"
+                                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
+                                    alt="Python"><span>Python</span></div>
+                            <div class="marquee-item"><img class="marquee-img"
+                                    src="https://cdn.simpleicons.org/supabase/3ECF8E"
+                                    alt="Supabase"><span>Supabase</span>
+                            </div>
+                            <div class="marquee-item"><img class="marquee-img"
+                                    src="https://cdn.simpleicons.org/huawei/CF0A2C" alt="Huawei"><span>Huawei</span>
+                            </div>
+                            <div class="marquee-item"><img class="marquee-img"
+                                    src="https://cdn.simpleicons.org/cisco/049FD9" alt="Cisco"><span>Cisco</span></div>
+                            <div class="marquee-item"><img class="marquee-img"
+                                    src="https://cdn.simpleicons.org/mikrotik/293239"
+                                    alt="MikroTik"><span>MikroTik</span>
+                            </div>
+                        </div>
+                        <div class="marquee__content" aria-hidden="true">
+                            <div class="marquee-item"><img class="marquee-img"
+                                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg"
+                                    alt="Google Cloud"><span>Google Cloud</span></div>
+                            <div class="marquee-item"><i class="fab fa-aws" style="color:#FF9900"></i><span>AWS</span>
+                            </div>
+                            <div class="marquee-item"><img class="marquee-img"
+                                    src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker"><span>Docker</span>
+                            </div>
+                            <div class="marquee-item"><img class="marquee-img"
+                                    src="https://cdn.simpleicons.org/terraform/7B42BC"
+                                    alt="Terraform"><span>Terraform</span></div>
+                            <div class="marquee-item"><img class="marquee-img"
+                                    src="https://cdn.simpleicons.org/git/F05032" alt="Git"><span>Git</span></div>
+                            <div class="marquee-item"><img class="marquee-img"
+                                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
+                                    alt="Python"><span>Python</span></div>
+                            <div class="marquee-item"><img class="marquee-img"
+                                    src="https://cdn.simpleicons.org/supabase/3ECF8E"
+                                    alt="Supabase"><span>Supabase</span>
+                            </div>
+                            <div class="marquee-item"><img class="marquee-img"
+                                    src="https://cdn.simpleicons.org/huawei/CF0A2C" alt="Huawei"><span>Huawei</span>
+                            </div>
+                            <div class="marquee-item"><img class="marquee-img"
+                                    src="https://cdn.simpleicons.org/cisco/049FD9" alt="Cisco"><span>Cisco</span></div>
+                            <div class="marquee-item"><img class="marquee-img"
+                                    src="https://cdn.simpleicons.org/mikrotik/293239"
+                                    alt="MikroTik"><span>MikroTik</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <p class="footer__copyright">Copyright © 2026 Casey Shalom | All Rights Reserved</p>
+            </section>
+
+            <!-- PROJECTS SCANNER BELT -->
+            <section class="section scanner-showcase" id="projects-showcase">
+                <div class="section__container scanner-showcase__header">
+                    <div class="scanner-showcase__left">
+                        <span class="section__tag">_ FEATURED WORK</span>
+                        <h2 class="scanner-showcase__title">Built for people.<br><em>Read by machines.</em></h2>
+                    </div>
+                </div>
+
+                <div class="scanner-stage" id="scanner-stage">
+                    <div class="scanner-badge" aria-live="polite">
+                        <span class="scanner-badge__label">Token reduction</span>
+                        <div class="scanner-badge__pill">
+                            <span class="scanner-badge__num" id="scanner-num">&minus;12,480</span>
+                            <span class="scanner-badge__pct" id="scanner-pct">91% less</span>
+                        </div>
+                    </div>
+
+                    <div class="scanner-line" aria-hidden="true">
+                        <i></i>
+                        <b></b>
+                    </div>
+
+                    <div class="scanner-belt" id="scanner-belt">
+                        <div class="scanner-codes" id="scanner-codes"></div>
+                        <div class="scanner-cards" id="scanner-cards"></div>
+                        <canvas class="scanner-fx" id="scanner-fx"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- THE ACADEMY -->
+            <section id="academy" class="section section--academy">
+                <div class="section__container">
+                    <div class="academy__header reveal">
+                        <h2 class="academy__title">The Academy</h2>
+                        <span class="academy__subtitle">/ACADEMIC_CREDENTIALS</span>
+                    </div>
+                    <div class="academy__card reveal">
+                        <div class="academy__card-left">
+                            <div class="academy__logo-box">
+                                <img src="assets/img/university-logo.png" alt="Universitas Nusa Mandiri Logo"
+                                    class="academy__logo-img">
+                            </div>
+                            <div class="academy__info">
+                                <h3 class="academy__name">Universitas Nusa Mandiri</h3>
+                                <div class="academy__major-badge">UNDERGRADUATE IN INFORMATICS (S1)</div>
+                                <div class="academy__status">
+                                    <span class="status-dot"></span> Calculating...
+                                </div>
+                            </div>
+                        </div>
+                        <div class="academy__card-right">
+                            <div class="academy__metrics-label">PERFORMANCE METRICS</div>
+                            <div class="academy__metrics-value">Calculating...</div>
+                            <div class="academy__metrics-status">In Progress (Undergraduate)</div>
+                        </div>
+                    </div>
+                    <a href="https://www.instagram.com/dcn.nusamandiri?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                        target="_blank" class="community-card reveal">
+                        <div class="community-card__header">
+                            <div class="community-card__icon-box">
+                                <i class="fa-solid fa-user-plus"></i>
+                            </div>
+                            <div class="community-card__badge">COMMUNITY</div>
+                        </div>
+                        <h3 class="community-card__title">Dicoding Community Network Nusa Mandiri</h3>
+                        <div class="community-card__subtitle">Dicoding Community Network</div>
+                        <p class="community-card__desc">Proud member of the Dicoding Community Network at Nusa Mandiri,
+                            fostering collaboration and growth among local developers.</p>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer__container">
+                <div class="footer__top">
+                    <div class="footer__col footer__brand">
+                        <h2 class="footer__logo">Casey Shalom</h2>
+                        <p class="footer__tagline">A Network, Cloud, and AI Enthusiast passionate about building and
+                            managing technology solutions across networking, cloud computing, and artificial
+                            intelligence.
+                        </p>
+                    </div>
+                    <div class="footer__col footer__nav">
+                        <h3 class="footer__title">Navigation</h3>
+                        <ul class="footer__links">
+                            <li><a href="index.html">About</a></li>
+                            <li><a href="experience.html">Experience</a></li>
+                            <li><a href="projects.html">Projects</a></li>
+                            <li><a href="certifications.html">Certifications</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__col footer__social">
+                        <h3 class="footer__title">Connect</h3>
+                        <div class="footer__icons">
+                            <a href="https://www.linkedin.com/in/casey-shalom" target="_blank"><i
+                                    class="fab fa-linkedin-in"></i></a>
+                            <a href="https://github.com/caseyshalom" target="_blank"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer__bottom">
+                    <div class="footer__bigtext" aria-hidden="true">
+                        <div class="footer__bigtext-track">
+                            <div class="footer__bigtext-content"></div>
+                            <div class="footer__bigtext-content"></div>
+                        </div>
+                    </div>
+                    <p class="footer__copyright">Copyright © 2026 Casey Shalom | All Rights Reserved</p>
+                </div>
             </div>
-        </div>
-    </footer>
+        </footer>
+    </div><!-- /#website-content -->
 
     <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-    <script src="assets/js/index.js?v=1.7"></script>
-    <script src="assets/js/particles.js?v=1.1"></script>
+    <script src="assets/js/index.js?v=1.9"></script>
+    <script src="assets/js/scanner-showcase.js?v=1.0"></script>
+    <script type="module">
+        import { initTunnel } from './assets/js/tunnel.js';
+        initTunnel();
+    </script>
 </body>
 
 </html>
