@@ -1,114 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Casey Shalom's projects in an interactive 3D GitHub gallery.">
+    <title>Projects | Casey Shalom</title>
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-    <title>Casey Shalom | Student & Learner</title>
-    <link rel="stylesheet" href="assets/css/style.css?v=4.1">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="assets/css/style.css?v=4.2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@1,700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/projects-gallery.css?v=1.2">
+    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
-
 <body>
-    <div class="cursor" id="cursor"></div>
-    <div class="cursor-follower" id="cursor-follower"></div>
-
-    <!-- Dark overlay -->
-    <div style="position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 60% 40%,rgba(40,20,100,0.5) 0%,rgba(5,8,20,0.82) 70%);pointer-events:none;"></div>
-
-    <nav id="navbar" class="navbar">
-        <div class="navbar__inner">
-            <ul class="navbar__links" id="nav-links">
-                <li><a href="index.html" class="nav-link">About</a></li>
-                <li><a href="experience.html" class="nav-link">Experience</a></li>
-                <li><a href="projects.html" class="nav-link active">Projects</a></li>
-                <li><a href="certifications.html" class="nav-link">Certifications</a></li>
-            </ul>
-            <button class="navbar__toggle" id="nav-toggle" aria-label="Toggle navigation">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
-
-    <div class="mobile-menu" id="mobile-menu">
-        <ul class="mobile-menu__links">
-            <li><a href="index.html" class="mobile-link">About</a></li>
-            <li><a href="experience.html" class="mobile-link">Experience</a></li>
-            <li><a href="projects.html" class="mobile-link active">Projects</a></li>
-            <li><a href="certifications.html" class="mobile-link">Certifications</a></li>
-        </ul>
-    </div>
-
+    <div class="cursor" id="cursor"></div><div class="cursor-follower" id="cursor-follower"></div>
+    <nav id="navbar" class="navbar"><div class="navbar__inner"><ul class="navbar__links" id="nav-links">
+        <li><a href="index.html" class="nav-link">About</a></li><li><a href="experience.html" class="nav-link">Experience</a></li><li><a href="projects.html" class="nav-link active">Projects</a></li><li><a href="certifications.html" class="nav-link">Certifications</a></li>
+    </ul><button class="navbar__toggle" id="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button></div></nav>
+    <div class="mobile-menu" id="mobile-menu"><ul class="mobile-menu__links"><li><a href="index.html" class="mobile-link">About</a></li><li><a href="experience.html" class="mobile-link">Experience</a></li><li><a href="projects.html" class="mobile-link active">Projects</a></li><li><a href="certifications.html" class="mobile-link">Certifications</a></li></ul></div>
     <main>
-        <section class="section section--page-header">
-            <div class="section__container">
-                <div class="section__header">
-                    <span class="section__tag">_ PORTFOLIO</span>
-                    <h2 class="section__title">All Projects</h2>
-                    <p class="section__desc">A curated collection of my public repositories, automatically synchronized
-                        from GitHub to showcase my latest technical work and contributions.</p>
-                </div>
-
-                <div class="projects-grid" id="projects-grid">
-                    <!-- GitHub projects will be loaded here dynamically -->
-                    <div class="loading-state">
-                        <i class="fas fa-spinner fa-spin"></i>
-                        <span>Fetching GitHub repositories...</span>
-                    </div>
-                </div>
+        <section id="projects-gallery" aria-label="Interactive GitHub projects gallery">
+            <div class="pg-scene" aria-label="3D project gallery. Drag to explore, or use the arrow keys." tabindex="0"></div>
+            <div class="pg-veil"></div>
+            <div class="pg-loading"><span class="pg-loader"></span><span>BUILDING THE GALLERY</span></div>
+            <div class="pg-gui">
+                <div class="pg-caption"><span class="pg-kicker">FEATURED REPOSITORIES</span><h1>PROJECTS</h1></div>
+                <div class="pg-controls"><p class="pg-hint">SCROLL TO EXPLORE<br>CLICK A PROJECT TO INSPECT</p></div>
             </div>
+            <div class="pg-cursor-pill">OPEN PROJECT</div>
+            <section id="project-detail" class="pg-detail" aria-label="Project details" aria-hidden="true" data-lenis-prevent>
+                <div class="pg-detail-top"><button type="button" class="pg-back">← BACK TO GALLERY</button><span>ESC</span></div>
+                <div class="pg-detail-content"><div class="pg-detail-preview"></div><div class="pg-detail-copy"></div></div>
+                <div class="pg-more"><h3>MORE PROJECTS</h3><div class="pg-more-row"></div></div>
+            </section>
         </section>
     </main>
-
-    <footer class="footer">
-        <div class="footer__container">
-            <div class="footer__top">
-                <div class="footer__col footer__brand">
-                    <h2 class="footer__logo">Casey Shalom</h2>
-                    <p class="footer__tagline">A Network, Cloud, and AI Enthusiast passionate about building and
-                        managing technology solutions across networking, cloud computing, and artificial intelligence.
-                    </p>
-                </div>
-                <div class="footer__col footer__nav">
-                    <h3 class="footer__title">Navigation</h3>
-                    <ul class="footer__links">
-                        <li><a href="index.html">About</a></li>
-                        <li><a href="experience.html">Experience</a></li>
-                        <li><a href="projects.html">Projects</a></li>
-                        <li><a href="certifications.html">Certifications</a></li>
-                    </ul>
-                </div>
-                <div class="footer__col footer__social">
-                    <h3 class="footer__title">Connect</h3>
-                    <div class="footer__icons">
-                        <a href="https://www.linkedin.com/in/casey-shalom" target="_blank"><i
-                                class="fab fa-linkedin-in"></i></a>
-                        <a href="https://github.com/caseyshalom" target="_blank"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer__bottom">
-                <div class="footer__bigtext" aria-hidden="true">
-                    <div class="footer__bigtext-track">
-                        <div class="footer__bigtext-content"></div>
-                        <div class="footer__bigtext-content"></div>
-                    </div>
-                </div>
-                <p class="footer__copyright">Copyright © 2026 Casey Shalom | All Rights Reserved</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-    <script type="module" src="assets/js/holographic-card.js?v=1.1"></script>
-    <script src="assets/js/index.js?v=1.9"></script>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script><script src="assets/js/index.js?v=1.9"></script><script type="module" src="assets/js/projects-gallery.js?v=1.2"></script>
 </body>
-
 </html>
